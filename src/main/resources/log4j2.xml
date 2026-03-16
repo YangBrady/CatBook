@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration status="WARN">
+    <Properties>
+        <property name="console_log_pattern">%d{yyyy-MM-dd HH:mm:ss} [%level] [%t] %l %m%n %ex</property>
+        <property name="file_log_pattern">%d{yyyy-MM-dd HH:mm:ss} [%level] [%t] %C.%M[%L line] %m%n %ex</property>
+        <property name="every_file_size">10MB</property>
+    </Properties>
+
+    <appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${console_log_pattern}"/>
+        </Console>
+
+        <RollingFile name="DEBUG" fileName="./log/log4j2/debug.log"
+                     filePattern="./log/log4j2/debug_log_archive/debug-%d{yyyy-MM-dd}-%i.log.zip">
+            <PatternLayout pattern="${file_log_pattern}"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="${every_file_size}"/>
+            </Policies>
+        </RollingFile>
+    </appenders>
+
+    <loggers>
+        <!-- 属性 level 是用于设置最低需要输出的日志输出级别 -->
+        <root level="DEBUG">
+            <appender-ref ref="Console"/>
+            <appender-ref ref="DEBUG"/>
+        </root>
+
+        <!-- 屏蔽 RMI/JUL 相关日志 -->
+        <Logger name="sun.util.logging.internal" level="error" additivity="false"/>
+        <Logger name="java.logging" level="error" additivity="false"/>
+        <Logger name="sun.util" level="error" additivity="false"/>
+        <Logger name="sun.rmi" level="error" additivity="false"/>
+        <Logger name="javax.rmi" level="error" additivity="false"/>
+        <Logger name="sun.rmi.transport" level="error" additivity="false"/>
+        <Logger name="sun.util.logging" level="error" additivity="false"/>
+    </loggers>
+</configuration>
